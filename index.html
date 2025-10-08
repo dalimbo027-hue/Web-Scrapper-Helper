@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Web Scraper Helper</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1><span class="icon">🕷️</span> Web Scraper Helper</h1>
+    
+    <details class="card info-card" open>
+      <summary><strong>What is Web Scraping? (Click to expand)</strong></summary>
+      <div>
+        <p>
+          <strong>Web scraping</strong> is the automated process of extracting information from websites. It allows you to collect data such as text, images, links, and more from web pages for research, analysis, or integration into other applications.
+        </p>
+        <h3>How Does This Tool Work?</h3>
+        <ul>
+          <li>Enter the URL of a web page you want to scrape.</li>
+          <li>Click <b>Fetch</b> to load the page (using a public CORS proxy).</li>
+          <li>Select the parts of the page you want to extract, such as titles, headings, images, links, or use a custom CSS selector for advanced scraping.</li>
+          <li>Click <b>Extract</b> to see the scraped results instantly.</li>
+        </ul>
+        <p class="note">
+          <b>Note:</b> Some websites may block automated requests or not allow scraping due to security policies. This tool works best with publicly accessible pages and for learning purposes.
+        </p>
+      </div>
+    </details>
+    
+    <form id="urlForm" class="card">
+      <label>
+        Website URL:
+        <input type="url" id="pageUrl" required placeholder="https://example.com">
+      </label>
+      <button type="submit" id="fetchBtn">Fetch</button>
+    </form>
+    <div id="optionsCard" class="card" style="display:none;">
+      <h2>Select What to Scrape</h2>
+      <form id="optionsForm">
+        <div class="checkbox-group">
+          <label><input type="checkbox" name="scrapeOpts" value="title"> Page Title</label>
+          <label><input type="checkbox" name="scrapeOpts" value="meta"> Meta Description</label>
+          <label><input type="checkbox" name="scrapeOpts" value="h1"> All H1 Headings</label>
+          <label><input type="checkbox" name="scrapeOpts" value="h2"> All H2 Headings</label>
+          <label><input type="checkbox" name="scrapeOpts" value="h3"> All H3 Headings</label>
+          <label><input type="checkbox" name="scrapeOpts" value="images"> All Images (src, alt)</label>
+          <label><input type="checkbox" name="scrapeOpts" value="links"> All Links (href, text)</label>
+          <label><input type="checkbox" name="scrapeOpts" value="paragraphs"> All Paragraphs</label>
+        </div>
+        <label>
+          Custom CSS Selector: 
+          <input type="text" id="customSelector" placeholder=".myClass, #myId, etc.">
+        </label>
+        <button type="submit" id="extractBtn">Extract</button>
+      </form>
+    </div>
+    <div id="resultsCard" class="card" style="display:none;">
+      <h2>Results</h2>
+      <div id="results"></div>
+    </div>
+    <div id="alert" style="display:none;"></div>
+  </div>
+  <div class="footer">Made with <span style="color:#e25555;">♥</span> for easy web scraping</div>
+  <script src="script.js"></script>
+</body>
+</html>
